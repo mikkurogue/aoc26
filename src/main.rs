@@ -1,10 +1,16 @@
 mod day_one;
+mod day_two;
 
 fn main() {
     merry_christmas();
 
     day_one::part_one().unwrap();
     day_one::part_two().unwrap();
+
+    println!("----");
+
+    day_two::part_one().unwrap();
+    day_two::part_two().unwrap();
 
     happy_new_year();
 }
