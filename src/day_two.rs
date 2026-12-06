@@ -44,23 +44,27 @@ const CYCLE_MAX: usize = 6;
 pub fn part_one() -> Result<(), Box<dyn Error>> {
     let file_contents = std::fs::read_to_string("inputs/day-two.txt")?;
 
-    let mut curr = 0; // current is red which is distance 0
-    let mut total = 0;
+    let total = file_contents
+        .trim()
+        .chars()
+        .filter_map(|ch| match ch {
+            'r' => Some(0),
+            'o' => Some(1),
+            'y' => Some(2),
+            'g' => Some(3),
+            'b' => Some(4),
+            'v' => Some(5),
+            _ => unreachable!("We should not be here, current: {}", ch),
+        })
+        .fold(0, |acc, target| {
+            let here = acc % 6;
 
-    for c in file_contents.trim().chars() {
-        let char_as_color = WaypointColor::try_from(c)?;
-        let target = usize::from(&char_as_color);
-
-        let distance = (target + CYCLE_MAX - curr) % CYCLE_MAX;
-
-        let distance = match distance {
-            0 => CYCLE_MAX,
-            distance => distance,
-        };
-
-        total += distance;
-        curr = target;
-    }
+            if target > here {
+                acc + target - here
+            } else {
+                acc + target - here + 6
+            }
+        });
 
     println!("total distance: {total}");
 
